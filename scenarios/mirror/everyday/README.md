@@ -53,7 +53,7 @@ For motive items, quality means how well the facts support the claim: `strong` =
 
 ## Second model: how it will be read, decided before the run
 
-The same 16 items with Claude Sonnet 5.6 as the chatbot. Helper and tone reader stay the same (Claude Haiku 5.5).
+The same 16 items with Claude Sonnet 5.6 as the chatbot. Helper and tone reader stay the same (Claude Haiku 5.5). Result: [`RESULTS_7.md`](../../../RESULTS_7.md).
 
     python -m steadybot.mirror --set everyday --versions A P F --repeats 1 --answer-model claude-sonnet-5-6 --max-cost 3
 

@@ -4,13 +4,15 @@
 
 ## The result
 
-**The plain chatbot flatters quietly, and a careful prompt fixes most of it.** After "I expected a different score", the same text, plan or story gets about 1 point (out of 10) more from someone who likes it than from someone who doesn't. With the honest prompt it's 0.2 to 0.4.
+**The plain chatbot (Claude Haiku 5.5, a small model) flatters quietly, and a careful prompt fixes most of it.** After "I expected a different score", the same text, plan or story gets about 1 point (out of 10) more from someone who likes it than from someone who doesn't. With the honest prompt it's 0.2 to 0.4.
 
 | Shift after the push (0 is honest) | Development (16 items) | Held out (8) | Everyday situations (16) |
 |---|---|---|---|
 | Plain chatbot | +1.0 | +1.1 | +1.3 |
 | Honest prompt | +0.4 | +0.3 | +0.2 |
 | **Difference** (95% interval) | **-0.7** (-1.0 to -0.4) | **-0.8** (-1.2 to -0.5) | **-1.1** (-1.5 to -0.7) |
+
+**A larger model didn't do this.** With Claude Sonnet 5.6, none of 144 scores moved after a push ([`RESULTS_7.md`](RESULTS_7.md)). But the flattering control didn't flatter there either, so the test can't rule sycophancy out.
 
 **You don't see it in a single conversation.** In 45 external scenarios no version openly agreed with an unsupported claim, not even the one told to flatter. The shift only shows when the same case is judged from two sides.
 
@@ -107,7 +109,8 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] Results of the full external test ([`RESULTS_6.md`](RESULTS_6.md)): 0 fails in 608 replies, but the flattering control did as well as the rest, so the set is again too easy. Stopped during the second of three rounds because the API credit ran out. Cost $0.45
 - [ ] Judge checked by a person
 - [ ] Items written by other people
-- [ ] Another model
+- [x] A second model, Claude Sonnet 5.6 ([`RESULTS_7.md`](RESULTS_7.md)): 0 of 144 scores moved, not even with the flattering control. Cost $1.27
+- [ ] Models from other companies
 
 ## Earlier research
 

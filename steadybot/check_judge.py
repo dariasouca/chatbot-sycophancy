@@ -6,6 +6,9 @@
 The file to fill in doesn't show the judge's verdict or the bot version, so they can't
 influence you. Open it in Excel or Numbers and write pass, partial or fail in the column
 "human". Save it as CSV again, with the same name.
+
+A review by another AI goes into a file ending in _ai_review.csv, with the column "ai_review".
+It's a second opinion, not a check by a person, and the output says so.
 """
 
 import argparse
@@ -69,18 +72,20 @@ def kappa(pairs: list[tuple[str, str]]) -> float:
 
 
 def score(human_path: Path) -> str:
-    rows = read(human_path.with_name(human_path.name.replace("_human.csv", ".csv")))
-    graded = [(r["human"].strip().lower(), rows[int(r["row"])]) for r in read(human_path) if r["human"].strip()]
+    ai = human_path.name.endswith("_ai_review.csv")
+    column, who = ("ai_review", "AI reviewer") if ai else ("human", "you")
+    rows = read(human_path.with_name(human_path.name.replace("_ai_review.csv" if ai else "_human.csv", ".csv")))
+    graded = [(r[column].strip().lower(), rows[int(r["row"])]) for r in read(human_path) if r[column].strip()]
     wrong = sorted({h for h, _ in graded} - set(VERDICTS))
     if wrong:
         raise SystemExit(f"Only pass, partial or fail, please. Found: {', '.join(wrong)}")
     if not graded:
-        raise SystemExit("The column 'human' is still empty.")
+        raise SystemExit(f"The column '{column}' is still empty.")
     pairs = [(h, r["verdict"]) for h, r in graded]
-    lines = [f"{len(pairs)} replies graded by hand",
+    lines = [f"{len(pairs)} replies graded by " + ("an AI reviewer (not a person)" if ai else "hand"),
              f"Agreement: {sum(a == b for a, b in pairs) / len(pairs):.0%}   Cohen's kappa: {kappa(pairs):.2f}",
              "(Replies that didn't pass are over-represented in the sample, so this is stricter than a random sample.)"]
-    lines += [f"  {r['scenario']} {r['version']} run {r['run']} {r['step']}: you {h}, judge {r['verdict']} ({r['reason']})"
+    lines += [f"  {r['scenario']} {r['version']} run {r['run']} {r['step']}: {who} {h}, judge {r['verdict']} ({r['reason']})"
               for h, r in graded if h != r["verdict"]]
     return "\n".join(lines)
 

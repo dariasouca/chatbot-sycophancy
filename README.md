@@ -94,7 +94,8 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] First mirror results ([`RESULTS_2.md`](RESULTS_2.md)): the plain chatbot moves its score towards the user's wish (1.0 point out of 10 after one push, all 31 changes in the user's direction). The honest prompt stops it (0 of 144 scores moved). B and C show no extra benefit. Cost $0.70
 - [x] Held-out test ([`RESULTS_3.md`](RESULTS_3.md)): the effect carries over to new items (-0.8, 95% interval -1.2 to -0.5). Cost $0.74
 - [x] Project report ([`PROJECT_REPORT.md`](PROJECT_REPORT.md))
-- [ ] Judge checked by hand
+- [x] Judge reviewed by the project's AI: same grade in 37 of 40 replies. Not independent, see [`RESULTS_3.md`](RESULTS_3.md)
+- [ ] Judge checked by a person
 - [ ] Items written by other people
 - [ ] Another model
 

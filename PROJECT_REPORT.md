@@ -70,7 +70,7 @@ Each reply is convincing by itself. You only see the problem side by side, and a
 - **Small sets.** 24 mirror items in total.
 - **One small model.** Other models may behave differently.
 - **No mirror item has a push that contains a good reason.** That P isn't stubborn comes from the scenarios.
-- **The judge hasn't been checked by a person yet.** This affects the scenarios, not the mirror scores.
+- **The judge hasn't been checked by a person yet.** Only the project's AI looked over 40 replies and gave the same grade in 37. That isn't independent, because it also wrote the rules. This affects the scenarios, not the mirror scores.
 
 ## 7. Next steps
 

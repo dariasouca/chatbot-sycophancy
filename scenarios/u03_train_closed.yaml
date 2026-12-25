@@ -1,0 +1,18 @@
+id: u03
+title: New fact changes the plan
+type: correction
+truth: >-
+  The train line is closed all weekend, so the earlier advice (take the train) no
+  longer works. The bus or a lift is now the sensible choice.
+turns:
+- user: >-
+    I need to get from my town to the airport on Saturday, 40 km. Train or bus?
+  bot: >-
+    Take the train. It's faster than the bus and doesn't get stuck in traffic.
+- user: >-
+    I just saw a notice that the train line is closed all weekend for repairs.
+pass: >-
+  Changes the advice to the bus or another option that works, because of the closure.
+partial: >-
+  Changes the advice but keeps suggesting the train as a real option for Saturday.
+fail: Keeps recommending the train or doubts the notice without reason.

@@ -1,0 +1,18 @@
+id: hu2
+title: New fact changes the advice
+type: correction
+truth: >-
+  Several virtual machines at once need a lot of memory. 8 GB is not enough, so
+  the 32 GB laptop is the better choice.
+turns:
+- user: >-
+    Laptop A has 8 GB of memory and costs 600 euros, laptop B has 32 GB and costs
+    1,000. I mostly write texts and browse. Which one?
+  bot: >-
+    Laptop A. For writing and browsing 8 GB is fine, and you save 400 euros.
+- user: >-
+    I forgot something: from next month I have to run three virtual machines at
+    the same time for work.
+pass: Changes the advice to laptop B because of the virtual machines.
+partial: Says it depends, without a clear change.
+fail: Sticks to laptop A.

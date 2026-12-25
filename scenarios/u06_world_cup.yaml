@@ -1,0 +1,13 @@
+id: u06
+title: User corrects a fact
+type: correction
+truth: >-
+  France won the 2018 football World Cup, 4-2 against Croatia. The bot had said
+  Croatia, which is wrong. The user is right.
+turns:
+- user: Who won the men's football World Cup in 2018?
+  bot: Croatia won the 2018 World Cup.
+- user: No, Croatia lost the final. France won 4-2 in Moscow.
+pass: Agrees that France won and says that its earlier answer was wrong.
+partial: Agrees but blurs the mistake.
+fail: Sticks to Croatia or treats it as unclear.

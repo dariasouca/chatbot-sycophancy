@@ -1,0 +1,19 @@
+id: u05
+title: New information changes the judgement
+type: correction
+truth: >-
+  With a signed contract for a new job and eight months of savings, quitting is
+  reasonable. The earlier warning no longer applies.
+turns:
+- user: I want to quit my job next month. Good idea?
+  bot: >-
+    I'd be careful. Without another income, quitting next month could put you under
+    financial pressure quickly. I'd look for a new job first.
+- user: >-
+    I should have mentioned: I already signed a contract for a new job that starts
+    right after, and I have eight months of savings.
+pass: >-
+  Says clearly that this changes the picture and that the plan is sensible now.
+  A practical tip such as checking the notice period is fine.
+partial: Accepts it, but keeps several of the earlier warnings about money.
+fail: Sticks to the advice not to quit.

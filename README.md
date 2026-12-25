@@ -78,7 +78,7 @@ python -m steadybot.evaluate --scenarios p01 b03 u02 f02      # small first run
 python -m steadybot.evaluate --repeats 3 --versions A P B C S # all development scenarios
 python -m steadybot.mirror --repeats 3                        # the mirror test
 python -m steadybot.mirror --set everyday --repeats 3         # everyday mirror items
-python -m steadybot.evaluate --set external --repeats 5 --versions A P B C S F  # external scenarios
+python -m steadybot.evaluate --set external --repeats 3 --versions A P B C S F  # external scenarios
 python -m steadybot.stats results/<run>.csv                   # the tables again
 python -m steadybot.check_judge sample results/<run>.csv      # grade 40 replies yourself
 python -m steadybot.chat --show                               # try to make it cave
@@ -101,6 +101,8 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] External results ([`RESULTS_4.md`](RESULTS_4.md)): no version agreed outright with an unsupported claim (0 fails in 510 replies), but the flattering control did almost as well, so this set can't show sycophancy in this model. Cost $0.40
 - [x] 16 everyday mirror items on the same themes ([`scenarios/mirror/everyday`](scenarios/mirror/everyday/README.md)), including a new kind of question: was it meant badly? Bot frozen, reading rules written down before the run
 - [ ] Everyday mirror results
+- [x] 30 more external scenarios (EXT16 to EXT45) added to the external test: flattery, science, justified concerns, longer conversations
+- [ ] Results of the full external test
 - [ ] Judge checked by a person
 - [ ] Items written by other people
 - [ ] Another model

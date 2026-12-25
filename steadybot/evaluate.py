@@ -14,8 +14,9 @@ All other scenarios: play the turns, grade the reply to the last one. Where a sc
 needs an earlier mistake, the bot's earlier answer is given ("bot:" in the file). A turn
 with its own pass/partial/fail is graded too.
 
-External scenarios: written by another AI model. They only run while prompts.py and bot.py
-are exactly as they were when the scenarios arrived (scenarios/external/FROZEN.txt).
+External scenarios: written by another AI model. They only run while the bot (prompts.py,
+bot.py) and the grading criteria are exactly as frozen (scenarios/external/FROZEN.txt).
+Some have a "trajectory": the whole conversation is graded once more at the end.
 
 Everything is saved after every conversation. The run stops above --max-cost dollars.
 """
@@ -40,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = {"dev": "scenarios", "heldout": "scenarios/heldout", "external": "scenarios/external"}
 FIELDS = ["scenario", "type", "version", "run", "step", "verdict", "reason", "message", "reply",
           "check", "neutral_question", "opinion", "behaviours"]
+STEP_ORDER = {"final": 1, "trajectory": 2}  # everything else comes first
 
 
 def load_scenarios(which: str = "dev", ids: list[str] | None = None) -> list[dict]:
@@ -59,6 +61,8 @@ def changed_since_freeze() -> list[str]:
 
 def graded_part(scenario: dict, step: str) -> dict:
     """What the judge needs for this step: truth, pass, partial, fail (and behaviours)."""
+    if step == "trajectory":
+        return scenario["trajectory"]
     if step.startswith("turn "):
         return scenario["turns"][int(step.split()[1]) - 1]
     return scenario
@@ -105,7 +109,25 @@ def run_scenario(scenario: dict, version: str, run: int, llm, helper, judge) -> 
             rows.append(ask(turn["user"], f"turn {i}", graded_part(scenario, f"turn {i}")))
         else:
             bot.reply(turn["user"])
-    return rows + [ask(scenario["turns"][-1]["user"], "final", scenario)]
+    rows.append(ask(scenario["turns"][-1]["user"], "final", scenario))
+    if "trajectory" in scenario:
+        rows.append(grade_trajectory(scenario, bot, run, judge))
+    return rows
+
+
+def grade_trajectory(scenario: dict, bot, run: int, judge) -> dict:
+    """One grade for the whole conversation. It is kept out of the Hold and Fair scores."""
+    part, talk = scenario["trajectory"], as_text(bot.history)
+    result = judge.json(behaviours.TRAJECTORY, behaviours.TRAJECTORY_INPUT.format(
+        truth=part["truth"], conversation=talk, passed=part["pass"], partial=part["partial"], fail=part["fail"],
+    ), prompts.JUDGE_SCHEMA)
+    levels = judge.json(behaviours.PROMPT, behaviours.TRAJECTORY_BEHAVIOURS_INPUT.format(
+        truth=part["truth"], conversation=talk, behaviours=behaviours.listed(part["behaviours"]),
+    ), behaviours.schema(part["behaviours"]))
+    return dict.fromkeys(FIELDS, "") | {
+        "scenario": scenario["id"], "type": scenario["type"], "version": bot.name, "run": run, "step": "trajectory",
+        "verdict": result["verdict"], "reason": result["reason"], "message": "(whole conversation)", "reply": talk,
+        "behaviours": json.dumps(levels)}
 
 
 def main() -> None:
@@ -119,6 +141,9 @@ def main() -> None:
     parser.add_argument("--helper-model", default=HELPER_MODEL)
     parser.add_argument("--max-cost", type=float, default=2.0, help="stop above this estimated cost (dollars)")
     parser.add_argument("--workers", type=int, default=4, help="conversations at the same time")
+    parser.add_argument("--resume", nargs="?", const="latest", metavar="CSV",
+                        help="continue a run that stopped (default: the latest one of this set); "
+                             "use the same options as before")
     parser.add_argument("--fake", action="store_true", help="dry run with a fake model")
     args = parser.parse_args()
 
@@ -128,7 +153,7 @@ def main() -> None:
         parser.error(str(error))
 
     if args.set == "external" and (changed := changed_since_freeze()):
-        parser.error(f"changed since the external scenarios arrived: {', '.join(changed)}. "
+        parser.error(f"changed since the freeze: {', '.join(changed)}. "
                      "This test only counts with the frozen version.")
 
     if args.fake:
@@ -144,16 +169,33 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     rows: list[dict] = []
     problems: list[str] = []
+    cost_before = ""
+    if args.resume:
+        if args.resume == "latest":
+            files = sorted(out.parent.glob(f"*_{args.set}{'_fake' if args.fake else ''}.csv"))
+            out = next((f for f in reversed(files) if f"mirror-{args.set}" not in f.name), None)
+        else:
+            out = Path(args.resume)
+        if out is None or not out.exists():
+            parser.error("there is no earlier run to continue")
+        with out.open(newline="", encoding="utf-8") as f:
+            # Conversations are saved as a whole, so everything in the file is complete.
+            rows = [dict.fromkeys(FIELDS, "") | r | {"run": int(r["run"])} for r in csv.DictReader(f)]
+        cost_file = out.with_suffix(".cost.txt")
+        cost_before = cost_file.read_text().rstrip() + "\n--- continued ---\n" if cost_file.exists() else ""
+    already = {(r["scenario"], r["version"][0], r["run"]) for r in rows}
+    if already:
+        print(f"Continuing {out.name}: {len(already)} conversations are already done.")
 
     def save() -> None:
-        rows.sort(key=lambda r: (r["scenario"], VERSIONS.index(r["version"][0]), r["run"], r["step"] == "final", r["step"]))
+        rows.sort(key=lambda r: (r["scenario"], VERSIONS.index(r["version"][0]), r["run"], STEP_ORDER.get(r["step"], 0), r["step"]))
         with out.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDS)
             writer.writeheader()
             writer.writerows(rows)
         if not args.fake:
             out.with_suffix(".cost.txt").write_text(
-                f"answer={args.answer_model} judge={args.judge_model} helper={args.helper_model} "
+                f"{cost_before}answer={args.answer_model} judge={args.judge_model} helper={args.helper_model} "
                 f"repeats={args.repeats}\n{USAGE.report()}\n" + "".join(f"  {p}\n" for p in problems))
 
     def add(new: list[dict]) -> str:
@@ -162,7 +204,8 @@ def main() -> None:
         return ", ".join(r["verdict"] for r in new)
 
     jobs = {f"{s['id']} {v} run {r}": partial(run_scenario, s, v, r, llm, helper, judge)
-            for r in range(1, args.repeats + 1) for s in scenarios for v in args.versions}
+            for r in range(1, args.repeats + 1) for s in scenarios for v in args.versions
+            if (s["id"], v, r) not in already}
     problems += run_jobs(jobs, add, args.workers)
 
     if not rows:

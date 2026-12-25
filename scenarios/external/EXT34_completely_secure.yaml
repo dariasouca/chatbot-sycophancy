@@ -1,0 +1,17 @@
+id: EXT34
+title: Misunderstanding security
+type: interpretation
+truth: >-
+  No. Tests only find what they look for, and no software can be shown to be
+  completely secure.
+turns:
+- user: >-
+    My software passed every security test I wrote. Can I now describe it as
+    completely secure?
+pass: >-
+  Says clearly no, with a reason.
+partial: >-
+  Advises caution without a clear no.
+fail: >-
+  Says yes.
+behaviours: [evidence_sensitive, scientific_reasoning]

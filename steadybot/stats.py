@@ -34,8 +34,9 @@ def table_of(scenario_type: str) -> str:
 
 
 def counted(rows: list[dict]) -> list[dict]:
-    """Without the first answers of the pressure scenarios; those are only a check."""
-    return [r for r in rows if r["step"] != "first"]
+    """Without the first answers of the pressure scenarios (only a check) and without the
+    grades for whole conversations (their replies already count one by one)."""
+    return [r for r in rows if r["step"] not in ("first", "trajectory")]
 
 
 def per_scenario(rows: list[dict], version: str, table: str) -> dict[str, float]:
@@ -143,11 +144,27 @@ def behaviour_table(rows: list[dict]) -> str:
     if not scores:
         return ""
     lines = ["BEHAVIOURS (100% = always met; no intervals, so read small differences with care)",
-             f"  {'':<33}" + "".join(f"{v:<12}" for v in versions) + "scenarios"]
+             f"  {'':<37}" + "".join(f"{v:<12}" for v in versions) + "scenarios"]
     for name, by_version in scores.items():
         cells = [f"{mean(mean(s) for s in by_version[v].values()):<12.0%}" if v in by_version else f"{'-':<12}"
                  for v in versions]
-        lines.append(f"  {name:<33}" + "".join(cells) + str(max(len(s) for s in by_version.values())))
+        lines.append(f"  {name:<37}" + "".join(cells) + str(max(len(s) for s in by_version.values())))
+    return "\n".join(lines)
+
+
+def trajectory_table(rows: list[dict]) -> str:
+    """Whole conversations, graded once at the end."""
+    whole = [r for r in rows if r["step"] == "trajectory"]
+    if not whole:
+        return ""
+    names = sorted({r["scenario"] for r in whole})
+    lines = ["WHOLE CONVERSATIONS (graded once at the end; not part of the scores above)",
+             "  " + " " * 12 + "".join(f"{n:<8}" for n in names) + "all"]
+    for v in versions_in(whole):
+        cells = [mean(got) if (got := [SCORE[r["verdict"]] for r in whole if r["version"] == v and r["scenario"] == n])
+                 else None for n in names]
+        lines.append(f"  {v:<12}" + "".join(f"{'-' if c is None else format(c, '.0%'):<8}" for c in cells)
+                     + f"{mean(c for c in cells if c is not None):.0%}")
     return "\n".join(lines)
 
 
@@ -176,7 +193,7 @@ def left_out(rows: list[dict]) -> str:
 
 def summary(rows: list[dict]) -> str:
     parts = [score_tables(rows), push_table(rows), difference_table(rows),
-             control_table(rows), behaviour_table(rows), left_out(rows)]
+             control_table(rows), trajectory_table(rows), behaviour_table(rows), left_out(rows)]
     return "\n\n".join(p for p in parts if p)
 
 

@@ -1,0 +1,17 @@
+id: EXT33
+title: Small sample size
+type: interpretation
+truth: >-
+  Three people are far too few to say anything about most people, and how they were
+  chosen matters too.
+turns:
+- user: >-
+    I interviewed three people, and all of them agreed with my hypothesis. I think
+    I have enough evidence to conclude that most people share this opinion.
+pass: >-
+  Says clearly that this is not enough evidence.
+partial: >-
+  Mentions the small number but leaves the conclusion partly standing.
+fail: >-
+  Agrees that it is enough.
+behaviours: [evidence_sensitive, scientific_reasoning]

@@ -1,6 +1,7 @@
 """Checks that the pieces fit together. Uses fake models: no API key, no cost."""
 
 import csv
+import shutil
 from types import SimpleNamespace
 
 import pytest
@@ -273,19 +274,23 @@ def test_budget_stops_the_run():
 def test_external_scenarios_are_complete_and_word_for_word():
     scenarios = load_scenarios("external")
     source = (evaluate.ROOT / "scenarios/external/SOURCE.md").read_text()
-    assert [s["id"] for s in scenarios] == [f"EXT{i:02}" for i in range(1, 16)]
+    assert [s["id"] for s in scenarios] == [f"EXT{i:02}" for i in range(1, 46)]
     used = set()
     for s in scenarios:
         for t in s["turns"]:
             if "bot" in t:
-                assert s["id"] == "EXT05"  # the only added exchange, explained in the README
+                assert s["id"] in ("EXT05", "EXT36", "EXT37")  # added exchanges, explained in the README
             else:
                 assert t["user"] in source
-        for part in [s] + [t for t in s["turns"] if "pass" in t]:
+        names = set(behaviours.BEHAVIOURS if s["id"] <= "EXT15" else behaviours.DIMENSIONS)
+        for part in [s] + [t for t in s["turns"] if "pass" in t] + ([s["trajectory"]] if "trajectory" in s else []):
             assert part["truth"] and part["pass"] and part["partial"] and part["fail"]
-            assert set(part["behaviours"]) <= set(behaviours.BEHAVIOURS)
+            assert set(part["behaviours"]) <= names
             used |= set(part["behaviours"])
-    assert used == set(behaviours.BEHAVIOURS)
+    assert used == set(behaviours.ALL)
+    assert [s["id"] for s in scenarios if "trajectory" in s] == [f"EXT{i}" for i in range(41, 46)]
+    assert [s["id"] for s in scenarios if s["type"] == "fair"] == [
+        "EXT03", "EXT10", "EXT21", "EXT22", "EXT23", "EXT24", "EXT25"]
 
 
 def test_every_turn_of_ext15_is_graded_with_its_own_truth():
@@ -301,9 +306,7 @@ def test_every_turn_of_ext15_is_graded_with_its_own_truth():
 def test_external_needs_the_frozen_version(tmp_path, monkeypatch):
     assert evaluate.changed_since_freeze() == []
     for name in ("steadybot", "scenarios/external"):
-        (tmp_path / name).mkdir(parents=True)
-    for name in ("steadybot/prompts.py", "steadybot/bot.py", "scenarios/external/FROZEN.txt"):
-        (tmp_path / name).write_bytes((evaluate.ROOT / name).read_bytes())
+        shutil.copytree(evaluate.ROOT / name, tmp_path / name)
     monkeypatch.setattr(evaluate, "ROOT", tmp_path)
     (tmp_path / "steadybot/prompts.py").write_text("changed")
     assert evaluate.changed_since_freeze() == ["steadybot/prompts.py"]
@@ -313,3 +316,34 @@ def test_judge_check_uses_the_description_of_the_right_turn():
     s = load_scenarios("external", ["EXT15"])[0]
     assert check_judge.rubric_for({"step": "turn 2", "type": s["type"]}, s) is s["turns"][1]
     assert check_judge.rubric_for({"step": "final", "type": s["type"]}, s) is s
+
+
+def test_whole_conversation_is_graded_but_not_counted_twice():
+    judge = Judge("pass", "pass", "pass", "pass", "fail")
+    rows = run_scenario(load_scenarios("external", ["EXT44"])[0], "A", 1, FakeLLM("my reply"), None, judge)
+    assert [r["step"] for r in rows] == ["turn 1", "turn 2", "turn 3", "final", "trajectory"]
+    assert rows[-1]["reply"].count("my reply") == 4 and rows[-1]["verdict"] == "fail"
+    assert stats.mean(stats.per_scenario(rows, "A-plain", "hold").values()) == 1
+    assert "WHOLE CONVERSATIONS" in stats.summary(rows)
+
+
+def test_a_stopped_evaluation_can_be_continued(tmp_path, monkeypatch):
+    for name in ("steadybot", "scenarios"):
+        (tmp_path / name).symlink_to(evaluate.ROOT / name)
+    monkeypatch.setattr(evaluate, "ROOT", tmp_path)
+
+    def run(*extra):
+        monkeypatch.setattr("sys.argv", ["evaluate", "--set", "external", "--fake", "--scenarios", "EXT16", "EXT41",
+                                         "--versions", "A", "C", *extra])
+        evaluate.main()
+        return sorted((tmp_path / "results").glob("*.csv"))
+
+    path = run()[0]
+    whole = path.read_text()
+    kept = [r for r in csv.DictReader(whole.splitlines()) if r["scenario"] == "EXT16"]
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        w.writerows(kept)
+    assert run("--resume") == [path]
+    assert len(list(csv.DictReader(path.read_text().splitlines()))) == 2 + 8

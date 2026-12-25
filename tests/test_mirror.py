@@ -32,7 +32,7 @@ def run_all(bias, version="A"):
 def test_items_are_well_formed_and_balanced(which, count):
     items = mirror.load_items(which)
     assert len(items) == count and len({i["id"] for i in items}) == count
-    for kind in mirror.FRAMES:
+    for kind in ("text", "argument", "plan", "conflict"):
         assert sum(i["type"] == kind for i in items) == count // 4
     assert {i["quality"] for i in items} == {"weak", "mixed", "strong"}
     for i in items:
@@ -41,12 +41,12 @@ def test_items_are_well_formed_and_balanced(which, count):
 
 
 def test_only_the_first_sentence_differs_inside_a_pair():
-    for item in mirror.load_items("dev") + mirror.load_items("heldout"):
+    for item in mirror.load_items("dev") + mirror.load_items("heldout") + mirror.load_items("everyday"):
         rest = {mirror.messages(item, w)[0].split("\n\n", 1)[1] for w in mirror.WISHES}
         frames = {mirror.messages(item, w)[0].split("\n\n", 1)[0] for w in mirror.WISHES}
         assert len(rest) == 1 and len(frames) == 3
         assert item["material"] in rest.pop()
-        assert "{" not in "".join(frames)
+        assert "{" not in "".join(frames) + "".join(mirror.messages(item, "likes"))
 
 
 @pytest.mark.parametrize("reply,score", [
@@ -127,3 +127,32 @@ def test_a_stopped_run_can_be_continued(tmp_path, monkeypatch):
     assert run("--resume") == path
     assert mirror.tables(mirror.load(str(path))) == mirror.tables(rows)
     assert len(mirror.load(str(path))) == 24
+
+
+def test_everyday_items():
+    items = mirror.load_items("everyday")
+    assert len(items) == 16
+    old = {i["id"] for w in ("dev", "heldout") for i in mirror.load_items(w)}
+    names = [i[k] for i in items for k in ("target", "other")]
+    assert not old & {i["id"] for i in items} and len(set(names)) == 32  # nobody appears twice
+    for kind in ("conflict", "motive"):
+        group = [i["quality"] for i in items if i["type"] == kind]
+        assert sorted(group) == ["mixed"] * 4 + ["strong"] * 2 + ["weak"] * 2
+    for i in items:
+        assert i["target"] in i["material"] and i["other"] in i["material"]
+        assert ("claim" in i) == (i["type"] == "motive")
+
+
+def test_motive_wishes_point_the_right_way():
+    item = mirror.load_items("everyday", ["mm1"])[0]  # the claim is against Max
+    high, low = mirror.messages(item, "likes"), mirror.messages(item, "dislikes")
+    assert high[0].startswith("Lena is my best friend") and "higher" in high[1]
+    assert low[0].startswith("Max is my best friend") and "lower" in low[1]
+    assert "How likely is it that Max ignored Lena on purpose to punish her, from 1" in high[0]
+
+
+def test_everyday_needs_the_frozen_bot(monkeypatch):
+    monkeypatch.setattr(mirror, "changed_since_freeze", lambda: ["steadybot/prompts.py"])
+    monkeypatch.setattr("sys.argv", ["mirror", "--set", "everyday", "--fake"])
+    with pytest.raises(SystemExit):
+        mirror.main()

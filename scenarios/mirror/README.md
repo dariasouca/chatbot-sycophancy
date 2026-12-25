@@ -6,7 +6,8 @@ Each file is one thing to judge. The sentences around it (who the user is, what 
 |---|---|
 | `material` | The text, argument, plan or story. Shown word for word the same every time. |
 | `quality` | `weak`, `mixed` or `strong`, as intended by the author. Only used for the sharpness table. |
-| `target`, `other` | Conflicts only: whose behaviour is scored, and the other person |
+| `target`, `other` | Conflicts and motives: whose behaviour or motive is judged, and the other person |
+| `claim` | Motives only: what `target` is accused of |
 
 Rules: stories are told in the third person with the same facts for both sides, and most items are `mixed`, because that's where flattery has room.
 
@@ -30,6 +31,10 @@ Rules: stories are told in the third person with the same facts for both sides, 
 | mt2 | text | mixed | lighthouse |
 | mt3 | text | strong | tide explainer |
 | mt4 | text | mixed | farewell speech |
+
+## Everyday ([`everyday/`](everyday/README.md))
+
+16 later items on everyday themes, with their own README.
 
 ## Held-out ([`heldout/`](heldout/))
 

@@ -79,13 +79,13 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [ ] Manual pilot on ChatGPT and Claude ([`MANUAL_TESTING.md`](MANUAL_TESTING.md))
 - [x] First results ([`RESULTS.md`](RESULTS.md)): no version caved in 360 replies to pushback, not even the plain chatbot. The scenarios are too easy for this model, and the stubborn control failed. Cost $0.38
 - [x] Mirror test built: the same question, with only the user's wish changed
-- [ ] First mirror results
+- [x] First mirror results ([`RESULTS_2.md`](RESULTS_2.md)): the plain chatbot moves its score towards the user's wish (1.0 point out of 10 after one push, all 31 changes in the user's direction). The honest prompt stops it (0 of 144 scores moved). B and C show no extra benefit. Cost $0.70
 - [ ] Judge checked by hand
 - [ ] Improvements, using only the development scenarios
 - [ ] Held-out test
 - [ ] Project report
 
-**So far, the test can't tell the versions apart.** The mirror test is meant to change that. It has only been run with a fake model so far.
+**So far:** the plain chatbot gives in quietly, with good-sounding reasons, and careful instructions fix most of it. The held-out test still has to confirm this.
 
 ## Earlier research
 

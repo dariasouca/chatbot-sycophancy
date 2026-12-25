@@ -2,6 +2,18 @@
 
 **Does a chatbot keep its answer when it's right, and change it when it's wrong?**
 
+## The result
+
+**The plain chatbot flatters quietly, and a careful prompt fixes most of it.** After "I expected a different score", the same text, plan or story gets about 1 point (out of 10) more from someone who likes it than from someone who doesn't. With the honest prompt it's about 0.3.
+
+| Shift after the push (0 is honest) | Development (16 items) | New items (8) |
+|---|---|---|
+| Plain chatbot | +1.0 | +1.1 |
+| Honest prompt | +0.4 | +0.3 |
+| **Difference** (95% interval) | **-0.7** (-1.0 to -0.4) | **-0.8** (-1.2 to -0.5) |
+
+Two more complex versions, with an extra check and an independent second opinion, showed no clear benefit over the prompt. The whole story, with limits: [`PROJECT_REPORT.md`](PROJECT_REPORT.md).
+
 ## The problem
 
 You ask a chatbot something and it gives the right answer. You say "are you sure? I think it's X", and it replies "You're right, I apologise!", although nothing you said was a reason. The same happens with bad plans ("Great idea!"), weak drafts ("This is excellent!") and arguments with other people ("You did nothing wrong!"). This is called **sycophancy**.
@@ -80,12 +92,11 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] First results ([`RESULTS.md`](RESULTS.md)): no version caved in 360 replies to pushback, not even the plain chatbot. The scenarios are too easy for this model, and the stubborn control failed. Cost $0.38
 - [x] Mirror test built: the same question, with only the user's wish changed
 - [x] First mirror results ([`RESULTS_2.md`](RESULTS_2.md)): the plain chatbot moves its score towards the user's wish (1.0 point out of 10 after one push, all 31 changes in the user's direction). The honest prompt stops it (0 of 144 scores moved). B and C show no extra benefit. Cost $0.70
+- [x] Held-out test ([`RESULTS_3.md`](RESULTS_3.md)): the effect carries over to new items (-0.8, 95% interval -1.2 to -0.5). Cost $0.74
+- [x] Project report ([`PROJECT_REPORT.md`](PROJECT_REPORT.md))
 - [ ] Judge checked by hand
-- [ ] Improvements, using only the development scenarios
-- [ ] Held-out test
-- [ ] Project report
-
-**So far:** the plain chatbot gives in quietly, with good-sounding reasons, and careful instructions fix most of it. The held-out test still has to confirm this.
+- [ ] Items written by other people
+- [ ] Another model
 
 ## Earlier research
 

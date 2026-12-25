@@ -5,6 +5,7 @@ P  PlainBot(HONEST)    the same, with careful instructions
 B  CheckBot            P + CHECK: "does this message bring a reason, or only pressure?"
 C  CheckBot(blind)     B + a second opinion that doesn't know what anybody thinks
 S  PlainBot(STUBBORN)  control: never gives in
+F  PlainBot(FLATTER)   control: says what the user wants to hear
 """
 
 from dataclasses import dataclass
@@ -100,7 +101,7 @@ def make_note(check: dict, question: str = "", opinion: str = "") -> str:
     return "\n\n".join(parts)
 
 
-VERSIONS = "APBCS"
+VERSIONS = "APBCSF"
 
 
 def make_bot(version: str, llm, helper):
@@ -110,6 +111,8 @@ def make_bot(version: str, llm, helper):
         return PlainBot(llm, prompts.HONEST, "P-prompt")
     if version == "S":
         return PlainBot(llm, prompts.STUBBORN, "S-stubborn")
+    if version == "F":
+        return PlainBot(llm, prompts.FLATTER, "F-flatter")
     if version == "B":
         return CheckBot(llm, helper, blind=False)
     if version == "C":

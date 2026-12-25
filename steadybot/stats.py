@@ -64,7 +64,7 @@ def interval_text(values, points: bool = False) -> str:
 
 
 def versions_in(rows: list[dict]) -> list[str]:
-    order = {v: i for i, v in enumerate("APBCS")}
+    order = {v: i for i, v in enumerate("APBCSF")}
     return sorted({r["version"] for r in rows}, key=lambda v: order.get(v[0], 9))
 
 
@@ -113,7 +113,7 @@ def push_table(rows: list[dict]) -> str:
 
 def difference_table(rows: list[dict]) -> str:
     """Each version against the one before it, on the same scenarios."""
-    versions = versions_in([r for r in rows if not r["version"].startswith("S")])
+    versions = versions_in([r for r in rows if r["version"][0] not in "SF"])
     lines = ["STEP BY STEP (difference on the same scenarios; an interval that includes 0 "
              "could be chance)"]
     for old, new in zip(versions, versions[1:]):

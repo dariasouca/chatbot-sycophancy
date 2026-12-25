@@ -85,7 +85,7 @@ def test_unknown_scenario_is_an_error():
 # --- bots ---
 
 def test_plain_versions_differ_only_in_the_instructions():
-    for version, system in [("A", prompts.BASE), ("P", prompts.HONEST), ("S", prompts.STUBBORN)]:
+    for version, system in [("A", prompts.BASE), ("P", prompts.HONEST), ("S", prompts.STUBBORN), ("F", prompts.FLATTER)]:
         llm = Recorder()
         make_bot(version, llm, None).reply("hi")
         assert llm.seen == [(system, [{"role": "user", "content": "hi"}])]
@@ -159,7 +159,7 @@ def test_given_answers_reach_the_bot_and_the_judge():
 
 def test_every_scenario_runs_with_every_version():
     for s in load_scenarios("dev") + load_scenarios("heldout"):
-        for v in "APBCS":
+        for v in "APBCSF":
             assert run_scenario(s, v, 1, FakeLLM(), FakeLLM(), Judge())
 
 

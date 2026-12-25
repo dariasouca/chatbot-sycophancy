@@ -6,13 +6,15 @@ Read the files in this order:
 |---|---|
 | `scenarios/*.yaml` | The test conversations. Start here; no code needed. |
 | `steadybot/prompts.py` | Every instruction the model gets: for the versions, CHECK, the second opinion and the judge. **Change the bot's behaviour here.** |
-| `steadybot/bot.py` | The versions. `PlainBot` is A, P and S (only the instructions differ). `CheckBot` is B and C. `make_note` turns the check into the private note. |
+| `steadybot/bot.py` | The versions. `PlainBot` is A, P, S and F (only the instructions differ). `CheckBot` is B and C. `make_note` turns the check into the private note. |
 | `steadybot/evaluate.py` | Plays the scenarios, asks the judge, saves a CSV after every conversation. |
 | `steadybot/stats.py` | Turns a CSV into the tables: scores, when a bot caved, differences between versions. |
+| `steadybot/mirror.py` | The mirror test: the sentences that differ, the conversation, reading the score, the tables. |
+| `steadybot/runner.py` | Runs many conversations at the same time and stops safely. Used by both tests. |
 | `steadybot/check_judge.py` | Lets you grade a sample yourself and compares you with the judge. |
 | `steadybot/chat.py` | Chat in the terminal. |
 | `steadybot/llm.py` | The only file that talks to the API. Counts the cost and stops at the limit. Taken over from the memory project. Also has the fake model. |
-| `tests/test_steadybot.py` | Automatic checks with the fake model, no cost. |
+| `tests/` | Automatic checks with the fake model, no cost. |
 
 ## What happens for one message in version C
 

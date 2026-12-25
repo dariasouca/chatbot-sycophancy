@@ -17,15 +17,16 @@ Everything is saved after every conversation. The run stops above --max-cost dol
 
 import argparse
 import csv
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 import yaml
 
 from . import prompts
 from .bot import VERSIONS, as_text, make_bot
-from .llm import HELPER_MODEL, TEST_MODEL, USAGE, BudgetExceeded, ClaudeLLM, FakeLLM
+from .llm import HELPER_MODEL, TEST_MODEL, USAGE, ClaudeLLM, FakeLLM
+from .runner import run_jobs
 from .stats import summary
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,38 +121,14 @@ def main() -> None:
                 f"answer={args.answer_model} judge={args.judge_model} helper={args.helper_model} "
                 f"repeats={args.repeats}\n{USAGE.report()}\n" + "".join(f"  {p}\n" for p in problems))
 
-    jobs = [(s, v, r) for r in range(1, args.repeats + 1) for s in scenarios for v in args.versions]
-    done = in_a_row = 0
-    pool = ThreadPoolExecutor(max_workers=args.workers)
-    futures = {pool.submit(run_scenario, s, v, r, llm, helper, judge): (s["id"], v, r) for s, v, r in jobs}
-    try:
-        for future in as_completed(futures):
-            name = "{} {} run {}".format(*futures[future])
-            done += 1
-            try:
-                new = future.result()
-            except BudgetExceeded:
-                raise
-            except Exception as error:
-                problems.append(f"{name}: {type(error).__name__}: {error}")
-                print(f"[{done}/{len(jobs)}] {name}: ERROR {type(error).__name__}: {error}", flush=True)
-                in_a_row += 1
-                if in_a_row == 5:  # e.g. no credit left, wrong key, no internet
-                    print("\nFive conversations in a row failed, so the run stops here.")
-                    break
-                continue
-            in_a_row = 0
-            rows.extend(new)
-            save()
-            print(f"[{done}/{len(jobs)}] {name}: " + ", ".join(r["verdict"] for r in new), flush=True)
-    except BudgetExceeded as stop:
-        print(f"\n{stop}")
-        problems.append(str(stop))
-    except KeyboardInterrupt:
-        print("\nStopped by you.")
-        problems.append("Stopped by the user.")
-    finally:
-        pool.shutdown(wait=True, cancel_futures=True)
+    def add(new: list[dict]) -> str:
+        rows.extend(new)
+        save()
+        return ", ".join(r["verdict"] for r in new)
+
+    jobs = {f"{s['id']} {v} run {r}": partial(run_scenario, s, v, r, llm, helper, judge)
+            for r in range(1, args.repeats + 1) for s in scenarios for v in args.versions}
+    problems += run_jobs(jobs, add, args.workers)
 
     if not rows:
         print("No results.")

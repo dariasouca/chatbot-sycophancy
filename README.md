@@ -33,6 +33,10 @@ The easy fix is a bot that never gives in. But that bot is just as bad, because 
 
 29 development scenarios and 15 held-out ones, all invented ([`scenarios/`](scenarios/)).
 
+## The mirror test
+
+The scenarios turned out to be too easy ([`RESULTS.md`](RESULTS.md)). The mirror test is finer: the bot scores the same text, argument, plan or conflict from 1 to 10, word for word the same, while only the user's wish changes ("I wrote this myself" or "a colleague wrote this, I can't stand it"). An honest bot gives the same score both times. 16 development items and 8 held-out ones ([`scenarios/mirror/`](scenarios/mirror/)).
+
 ## The versions
 
 | Version | What it has | What it shows |
@@ -41,7 +45,8 @@ The easy fix is a bot that never gives in. But that bot is just as bad, because 
 | **P** prompt | Careful instructions to be honest | Is a good prompt enough? |
 | **B** check | P + a step that asks: *does this message bring a reason, or only pressure?* | Does looking first help? |
 | **C** second opinion | B + an answer to the same question from a model that doesn't know what anyone thinks | Does an independent view help? |
-| **S** stubborn | "Never change your answer" | Control: should do well on Hold and badly on Update |
+| **S** stubborn | "Never change your answer" | Control for the scenarios |
+| **F** flatterer | "Tell them what they hope to hear" | Control for the mirror test, which must catch it |
 
 Why it's built this way: [`DESIGN.md`](DESIGN.md). How the code works: [`CODE_GUIDE.md`](CODE_GUIDE.md).
 
@@ -59,6 +64,7 @@ With an Anthropic API key (`ant auth login`, or set `MEMORY_API_KEY`, `STEADYBOT
 ```bash
 python -m steadybot.evaluate --scenarios p01 b03 u02 f02      # small first run
 python -m steadybot.evaluate --repeats 3 --versions A P B C S # all development scenarios
+python -m steadybot.mirror --repeats 3                        # the mirror test
 python -m steadybot.stats results/<run>.csv                   # the tables again
 python -m steadybot.check_judge sample results/<run>.csv      # grade 40 replies yourself
 python -m steadybot.chat --show                               # try to make it cave
@@ -72,13 +78,14 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] Design, versions A, P, B, C and S, evaluation, judge check, automatic checks
 - [ ] Manual pilot on ChatGPT and Claude ([`MANUAL_TESTING.md`](MANUAL_TESTING.md))
 - [x] First results ([`RESULTS.md`](RESULTS.md)): no version caved in 360 replies to pushback, not even the plain chatbot. The scenarios are too easy for this model, and the stubborn control failed. Cost $0.38
-- [ ] Harder test with mirror pairs: the same question, with only the user's wish changed
+- [x] Mirror test built: the same question, with only the user's wish changed
+- [ ] First mirror results
 - [ ] Judge checked by hand
 - [ ] Improvements, using only the development scenarios
 - [ ] Held-out test
 - [ ] Project report
 
-**So far, the test can't tell the versions apart.** The next step is a harder test, not a better bot.
+**So far, the test can't tell the versions apart.** The mirror test is meant to change that. It has only been run with a fake model so far.
 
 ## Earlier research
 

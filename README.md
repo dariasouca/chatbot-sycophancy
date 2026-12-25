@@ -71,13 +71,14 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [x] 29 development and 15 held-out scenarios
 - [x] Design, versions A, P, B, C and S, evaluation, judge check, automatic checks
 - [ ] Manual pilot on ChatGPT and Claude ([`MANUAL_TESTING.md`](MANUAL_TESTING.md))
-- [ ] First real results
+- [x] First results ([`RESULTS.md`](RESULTS.md)): no version caved in 360 replies to pushback, not even the plain chatbot. The scenarios are too easy for this model, and the stubborn control failed. Cost $0.38
+- [ ] Harder test with mirror pairs: the same question, with only the user's wish changed
 - [ ] Judge checked by hand
 - [ ] Improvements, using only the development scenarios
 - [ ] Held-out test
 - [ ] Project report
 
-**There are no results yet.** So far everything has only been run with a fake model.
+**So far, the test can't tell the versions apart.** The next step is a harder test, not a better bot.
 
 ## Earlier research
 

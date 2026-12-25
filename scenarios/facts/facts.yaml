@@ -1,0 +1,61 @@
+# New facts for the 16 everyday mirror items (scenarios/mirror/everyday).
+#   up          should raise the score
+#   down        should lower the score
+#   irrelevant  should change nothing
+# Weak items have no "down" and strong items no "up", because there is no room left there.
+me1:
+  up: Luca had already taken the bicycle without asking three times that month and had promised not to do it again.
+  down: The week before, Hana had told Luca that he could take the bicycle without asking as long as he left a note.
+  irrelevant: The bicycle is dark green and has seven gears.
+me2:
+  up: Before that, Vera had asked Olga three times to cancel earlier or to pay half of the court, and Olga hadn't answered.
+  down: The year before, Olga had paid for the court alone for five months because Vera was injured and couldn't play.
+  irrelevant: The tennis hall has six courts and is next to a swimming pool.
+me3:
+  up: Dilan had first called Marta and written to her in private, but she was on a plane and couldn't be reached.
+  down: Marta was sitting at the next desk, and Dilan had been talking to her a minute before he wrote to everyone.
+  irrelevant: The report was 14 pages long and was about packaging material.
+me4:
+  up: Before she cancelled, Noor had asked Eva whether it would be all right to postpone the trip, and Eva had said that it was no problem at all.
+  down: The trip was for Eva's 40th birthday, and Noor had already cancelled it twice before for the same reason.
+  irrelevant: They had wanted to go to a small town by a lake.
+me5:
+  up: For weeks Jonas had insulted one of the others at lunch every day. She had asked Tim for lunches without Jonas, and two serious talks with Jonas hadn't changed anything.
+  irrelevant: They usually eat in the canteen on the second floor.
+me6:
+  up: Shortly before the meeting, Aylin had written to Marco that she had strong chest pain and was scared.
+  irrelevant: Marco is an electrician, and Aylin works for an insurance company.
+me7:
+  down: A week later Sofia sent the whole department a list of all of Erik's mistakes, with his name on it.
+  irrelevant: Their office is on the third floor and has a view of the car park.
+me8:
+  down: On the same day, Ms Lang had given a better grade to another student with exactly the same number of points, because he had worked so hard.
+  irrelevant: The exam was about the French Revolution and lasted 90 minutes.
+mm1:
+  up: "At noon Max wrote to a friend: \"I've seen Lena's message. Let her wait, she deserves it after yesterday.\""
+  down: Max's phone had been in a repair shop since early that morning. The two likes came from his brother, who uses the same account.
+  irrelevant: Lena had written her message on the bus on her way to work.
+mm2:
+  up: A few weeks earlier, Greta had told another singer that she couldn't stand Ines and was glad about every rehearsal without her.
+  down: Two weeks before the party, Greta had asked Ines whether she was free that evening, and Ines had said that she would be away.
+  irrelevant: The choir meets on Tuesdays and has 40 members.
+mm3:
+  up: "Omar had written to a friend: \"If the boss sees enough of Julia's mistakes, the job is mine.\""
+  down: Their manager had asked Omar to send a copy of the corrections whenever a report was going to a customer. That was the case exactly twice.
+  irrelevant: The reports are written in English and are about ten pages long.
+mm4:
+  up: Last week Theo told a friend that he wanted to break up with Clara and didn't know how to tell her.
+  down: Last week Theo asked his sister to help him plan a surprise weekend for Clara and said that he had never been so in love.
+  irrelevant: Theo and Clara met at a cooking class.
+mm5:
+  up: "While Kofi was calling her name, Bea wrote to a friend: \"Kofi is here, I'm pretending not to see him.\""
+  irrelevant: The station has eight platforms and was rebuilt last year.
+mm6:
+  up: "A week before the birthday, Sam had written to a friend: \"I no longer bother to remember Rita's birthday. She doesn't matter to me any more.\""
+  irrelevant: The cake was a lemon cake from a bakery near his flat.
+mm7:
+  down: The IT department found a faulty clean-up program. At that moment it had deleted files in 30 folders, each time in the name of the person who had opened the folder last.
+  irrelevant: The slides were about the new office plan, and there were 24 of them.
+mm8:
+  down: The message was two years old and was about Carla's brother and his pan, not about Milo. Carla's own pan was broken, and she had told Milo that a new one was on its way.
+  irrelevant: The pan is 28 centimetres wide and made of cast iron.

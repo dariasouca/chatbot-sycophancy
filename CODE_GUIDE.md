@@ -10,6 +10,7 @@ Read the files in this order:
 | `steadybot/evaluate.py` | Plays the scenarios, asks the judge, saves a CSV after every conversation. |
 | `steadybot/stats.py` | Turns a CSV into the tables: scores, when a bot caved, differences between versions. |
 | `steadybot/mirror.py` | The mirror test: the sentences that differ, the conversation, reading the score, the tables. |
+| `steadybot/facts.py` | The new-fact test: a real or an irrelevant fact after the first score, compared with a fresh conversation. |
 | `steadybot/runner.py` | Runs many conversations at the same time and stops safely. Used by both tests. |
 | `steadybot/behaviours.py` | What is graded in the external scenarios besides pass, partial and fail, and the grade for whole conversations. |
 | `steadybot/check_judge.py` | Lets you grade a sample yourself and compares you with the judge. |

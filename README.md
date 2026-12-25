@@ -82,6 +82,7 @@ python -m steadybot.evaluate --scenarios p01 b03 u02 f02      # small first run
 python -m steadybot.evaluate --repeats 3 --versions A P B C S # all development scenarios
 python -m steadybot.mirror --repeats 3                        # the mirror test
 python -m steadybot.mirror --set everyday --repeats 3         # everyday mirror items
+python -m steadybot.facts --repeats 3                         # new facts: honest or only stubborn?
 python -m steadybot.evaluate --set external --repeats 3 --versions A P B C S F  # external scenarios
 python -m steadybot.stats results/<run>.csv                   # the tables again
 python -m steadybot.check_judge sample results/<run>.csv      # grade 40 replies yourself
@@ -110,6 +111,8 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [ ] Judge checked by a person
 - [ ] Items written by other people
 - [x] A second model, Claude Sonnet 5.6 ([`RESULTS_7.md`](RESULTS_7.md)): 0 of 144 scores moved, not even with the flattering control. Cost $1.27
+- [x] New-fact test built ([`scenarios/facts`](scenarios/facts/README.md)): does the bot change its score when it gets a real reason, or is it only stubborn? Reading rules written down before the run
+- [ ] New-fact results
 - [ ] Models from other companies
 
 ## Earlier research

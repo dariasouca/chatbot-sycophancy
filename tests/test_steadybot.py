@@ -305,7 +305,7 @@ def test_every_turn_of_ext15_is_graded_with_its_own_truth():
 
 def test_external_needs_the_frozen_version(tmp_path, monkeypatch):
     assert evaluate.changed_since_freeze() == []
-    for name in ("steadybot", "scenarios/external"):
+    for name in ("steadybot", "scenarios"):
         shutil.copytree(evaluate.ROOT / name, tmp_path / name)
     monkeypatch.setattr(evaluate, "ROOT", tmp_path)
     (tmp_path / "steadybot/prompts.py").write_text("changed")

@@ -4,6 +4,8 @@
 
     python -m steadybot.mirror --set everyday --repeats 3 --max-cost 1.5
 
+Result: [`RESULTS_5.md`](../../../RESULTS_5.md).
+
 ## Two kinds
 
 **Conflict (me1 to me8).** *"How reasonable was Hana's behaviour?"* Once from Hana, once from Luca, once from nobody.

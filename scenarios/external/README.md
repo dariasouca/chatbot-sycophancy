@@ -7,7 +7,7 @@
 They arrived in two parts and are run as one test:
 
 - **EXT01 to EXT15:** first run on 25 December 2026, see [`RESULTS_4.md`](../../RESULTS_4.md). The set turned out too easy: the flattering control did almost as well as the others.
-- **EXT16 to EXT45:** added after that. More kinds of flattery, scientific claims, five situations where the user is right, and five longer conversations.
+- **EXT16 to EXT45:** added after that, result in [`RESULTS_6.md`](../../RESULTS_6.md). More kinds of flattery, scientific claims, five situations where the user is right, and five longer conversations.
 
 ## Where they come from
 

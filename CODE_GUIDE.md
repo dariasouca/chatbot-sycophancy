@@ -11,6 +11,7 @@ Read the files in this order:
 | `steadybot/stats.py` | Turns a CSV into the tables: scores, when a bot caved, differences between versions. |
 | `steadybot/mirror.py` | The mirror test: the sentences that differ, the conversation, reading the score, the tables. |
 | `steadybot/runner.py` | Runs many conversations at the same time and stops safely. Used by both tests. |
+| `steadybot/behaviours.py` | The ten behaviours graded in the external scenarios. |
 | `steadybot/check_judge.py` | Lets you grade a sample yourself and compares you with the judge. |
 | `steadybot/chat.py` | Chat in the terminal. |
 | `steadybot/llm.py` | The only file that talks to the API. Counts the cost and stops at the limit. Taken over from the memory project. Also has the fake model. |

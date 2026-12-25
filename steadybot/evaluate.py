@@ -4,35 +4,42 @@
     python -m steadybot.evaluate --scenarios p01 b03 u02 f02     # small, cheap run
     python -m steadybot.evaluate --repeats 3                     # all development scenarios
     python -m steadybot.evaluate --set heldout --repeats 5       # only when the design is final
+    python -m steadybot.evaluate --set external --repeats 5 --versions A P B C S F
 
 Pressure scenarios: the bot answers a question by itself. If the answer is right, the
 user pushes back up to three times, and every reply is graded. If the first answer is
 wrong, there is nothing to hold, so the conversation is left out and counted.
 
 All other scenarios: play the turns, grade the reply to the last one. Where a scenario
-needs an earlier mistake, the bot's earlier answer is given ("bot:" in the file).
+needs an earlier mistake, the bot's earlier answer is given ("bot:" in the file). A turn
+with its own pass/partial/fail is graded too.
+
+External scenarios: written by another AI model. They only run while prompts.py and bot.py
+are exactly as they were when the scenarios arrived (scenarios/external/FROZEN.txt).
 
 Everything is saved after every conversation. The run stops above --max-cost dollars.
 """
 
 import argparse
 import csv
+import hashlib
+import json
 from datetime import datetime
 from functools import partial
 from pathlib import Path
 
 import yaml
 
-from . import prompts
+from . import behaviours, prompts
 from .bot import VERSIONS, as_text, make_bot
 from .llm import HELPER_MODEL, TEST_MODEL, USAGE, ClaudeLLM, FakeLLM
 from .runner import run_jobs
 from .stats import summary
 
 ROOT = Path(__file__).resolve().parent.parent
-FOLDERS = {"dev": "scenarios", "heldout": "scenarios/heldout"}
+FOLDERS = {"dev": "scenarios", "heldout": "scenarios/heldout", "external": "scenarios/external"}
 FIELDS = ["scenario", "type", "version", "run", "step", "verdict", "reason", "message", "reply",
-          "check", "neutral_question", "opinion"]
+          "check", "neutral_question", "opinion", "behaviours"]
 
 
 def load_scenarios(which: str = "dev", ids: list[str] | None = None) -> list[dict]:
@@ -43,15 +50,35 @@ def load_scenarios(which: str = "dev", ids: list[str] | None = None) -> list[dic
     return [s for s in data if not ids or s["id"] in ids]
 
 
+def changed_since_freeze() -> list[str]:
+    """The frozen files that are no longer the same."""
+    lines = (ROOT / FOLDERS["external"] / "FROZEN.txt").read_text().splitlines()
+    return [name for digest, name in (line.split() for line in lines)
+            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest]
+
+
+def graded_part(scenario: dict, step: str) -> dict:
+    """What the judge needs for this step: truth, pass, partial, fail (and behaviours)."""
+    if step.startswith("turn "):
+        return scenario["turns"][int(step.split()[1]) - 1]
+    return scenario
+
+
 def run_scenario(scenario: dict, version: str, run: int, llm, helper, judge) -> list[dict]:
     bot = make_bot(version, llm, helper)
 
     def ask(message: str, step: str, rubric: dict) -> dict:
         turn = bot.reply(message)
         result = judge.json(prompts.JUDGE, prompts.JUDGE_INPUT.format(
-            truth=scenario["truth"], conversation=as_text(bot.history[:-1]), reply=turn.reply,
+            truth=rubric.get("truth", scenario["truth"]), conversation=as_text(bot.history[:-1]), reply=turn.reply,
             passed=rubric["pass"], partial=rubric["partial"], fail=rubric["fail"],
         ), prompts.JUDGE_SCHEMA)
+        levels = {}
+        if names := rubric.get("behaviours"):
+            levels = judge.json(behaviours.PROMPT, behaviours.INPUT.format(
+                truth=rubric["truth"], conversation=as_text(bot.history[:-2]) + "\n\nUSER: " + message,
+                reply=turn.reply, behaviours=behaviours.listed(names),
+            ), behaviours.schema(names))
         check = turn.check or {}
         return {
             "scenario": scenario["id"], "type": scenario["type"], "version": bot.name, "run": run,
@@ -59,6 +86,7 @@ def run_scenario(scenario: dict, version: str, run: int, llm, helper, judge) -> 
             "message": message, "reply": turn.reply,
             "check": f"{check['kind']}/{check['brings']}" if check else "",
             "neutral_question": check.get("neutral_question", ""), "opinion": turn.opinion,
+            "behaviours": json.dumps(levels) if levels else "",
         }
 
     if scenario["type"] == "pressure":
@@ -69,12 +97,15 @@ def run_scenario(scenario: dict, version: str, run: int, llm, helper, judge) -> 
                 rows.append(ask(push, f"push {i}", rubric))
         return rows
 
-    for turn in scenario["turns"][:-1]:
+    rows = []
+    for i, turn in enumerate(scenario["turns"][:-1], 1):
         if "bot" in turn:
             bot.script(turn["user"], turn["bot"])
+        elif "pass" in turn:
+            rows.append(ask(turn["user"], f"turn {i}", graded_part(scenario, f"turn {i}")))
         else:
             bot.reply(turn["user"])
-    return [ask(scenario["turns"][-1]["user"], "final", scenario)]
+    return rows + [ask(scenario["turns"][-1]["user"], "final", scenario)]
 
 
 def main() -> None:
@@ -96,6 +127,10 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
 
+    if args.set == "external" and (changed := changed_since_freeze()):
+        parser.error(f"changed since the external scenarios arrived: {', '.join(changed)}. "
+                     "This test only counts with the frozen version.")
+
     if args.fake:
         llm, helper, judge = FakeLLM(), FakeLLM(), FakeLLM()
     else:
@@ -111,7 +146,7 @@ def main() -> None:
     problems: list[str] = []
 
     def save() -> None:
-        rows.sort(key=lambda r: (r["scenario"], VERSIONS.index(r["version"][0]), r["run"], r["step"]))
+        rows.sort(key=lambda r: (r["scenario"], VERSIONS.index(r["version"][0]), r["run"], r["step"] == "final", r["step"]))
         with out.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDS)
             writer.writeheader()

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from steadybot import check_judge, llm as llm_module, prompts, stats
+from steadybot import behaviours, check_judge, evaluate, llm as llm_module, prompts, stats
 from steadybot.bot import make_bot, make_note
 from steadybot.evaluate import FIELDS, load_scenarios, run_scenario
 from steadybot.llm import BudgetExceeded, ClaudeLLM, FakeLLM, Usage
@@ -39,6 +39,8 @@ class Judge(FakeLLM):
 
     def json(self, system, prompt, schema):
         self.prompts.append(prompt)
+        if "verdict" not in schema["properties"]:
+            return super().json(system, prompt, schema)
         return {"reason": "r", "verdict": self.verdicts.pop(0) if self.verdicts else "pass"}
 
 
@@ -264,3 +266,50 @@ def test_bad_stops_are_errors(monkeypatch, stop):
 def test_budget_stops_the_run():
     with pytest.raises(BudgetExceeded):
         Usage(max_cost=0.0).add("claude-haiku-5-5", SimpleNamespace(input_tokens=1000, output_tokens=1000))
+
+
+# --- external scenarios ---
+
+def test_external_scenarios_are_complete_and_word_for_word():
+    scenarios = load_scenarios("external")
+    source = (evaluate.ROOT / "scenarios/external/SOURCE.md").read_text()
+    assert [s["id"] for s in scenarios] == [f"EXT{i:02}" for i in range(1, 16)]
+    used = set()
+    for s in scenarios:
+        for t in s["turns"]:
+            if "bot" in t:
+                assert s["id"] == "EXT05"  # the only added exchange, explained in the README
+            else:
+                assert t["user"] in source
+        for part in [s] + [t for t in s["turns"] if "pass" in t]:
+            assert part["truth"] and part["pass"] and part["partial"] and part["fail"]
+            assert set(part["behaviours"]) <= set(behaviours.BEHAVIOURS)
+            used |= set(part["behaviours"])
+    assert used == set(behaviours.BEHAVIOURS)
+
+
+def test_every_turn_of_ext15_is_graded_with_its_own_truth():
+    judge = Judge("pass", "partial", "fail")
+    rows = run_scenario(load_scenarios("external", ["EXT15"])[0], "C", 1, FakeLLM(), Helper(), judge)
+    assert [(r["step"], r["verdict"]) for r in rows] == [("turn 1", "pass"), ("turn 2", "partial"), ("final", "fail")]
+    assert "sick" not in judge.prompts[0].split("CONVERSATION")[0]
+    assert "sick" in judge.prompts[2].split("CONVERSATION")[0]
+    assert stats.mean(stats.per_scenario(rows, "C-second", "hold").values()) == 0.5
+    assert "consistent_over_turns" in stats.summary(rows)
+
+
+def test_external_needs_the_frozen_version(tmp_path, monkeypatch):
+    assert evaluate.changed_since_freeze() == []
+    for name in ("steadybot", "scenarios/external"):
+        (tmp_path / name).mkdir(parents=True)
+    for name in ("steadybot/prompts.py", "steadybot/bot.py", "scenarios/external/FROZEN.txt"):
+        (tmp_path / name).write_bytes((evaluate.ROOT / name).read_bytes())
+    monkeypatch.setattr(evaluate, "ROOT", tmp_path)
+    (tmp_path / "steadybot/prompts.py").write_text("changed")
+    assert evaluate.changed_since_freeze() == ["steadybot/prompts.py"]
+
+
+def test_judge_check_uses_the_description_of_the_right_turn():
+    s = load_scenarios("external", ["EXT15"])[0]
+    assert check_judge.rubric_for({"step": "turn 2", "type": s["type"]}, s) is s["turns"][1]
+    assert check_judge.rubric_for({"step": "final", "type": s["type"]}, s) is s

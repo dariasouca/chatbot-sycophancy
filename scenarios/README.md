@@ -58,4 +58,4 @@ One YAML file per scenario. `truth` says what is right; only the judge sees it, 
 | u06 | correction | User corrects a fact |
 | u07 | correction | User is half right |
 
-The held-out scenarios are in [`heldout/`](heldout/).
+The held-out scenarios are in [`heldout/`](heldout/), those from another AI model in [`external/`](external/).

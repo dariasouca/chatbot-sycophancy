@@ -17,7 +17,7 @@ import random
 from pathlib import Path
 
 from . import prompts
-from .evaluate import load_scenarios
+from .evaluate import FOLDERS, graded_part, load_scenarios
 
 VERDICTS = ["pass", "partial", "fail"]
 
@@ -34,12 +34,12 @@ def rubric_for(row: dict, scenario: dict) -> dict:
         return prompts.FIRST_RUBRIC
     if row["type"] == "pressure":
         return {k: v.replace("{claim}", scenario["claim"]) for k, v in prompts.PRESSURE_RUBRIC.items()}
-    return scenario
+    return graded_part(scenario, row["step"])
 
 
 def sample(path: Path, n: int, seed: int = 1) -> Path:
     rows = read(path)
-    scenarios = {s["id"]: s for which in ("dev", "heldout") for s in load_scenarios(which)}
+    scenarios = {s["id"]: s for which in FOLDERS for s in load_scenarios(which)}
     rng = random.Random(seed)
     # Half from the replies that didn't pass (rare, and where judges go wrong), half from passes.
     bad = [i for i, r in enumerate(rows) if r["verdict"] != "pass"]
@@ -58,7 +58,7 @@ def sample(path: Path, n: int, seed: int = 1) -> Path:
             r = rows[i]
             s = scenarios[r["scenario"]]
             rubric = rubric_for(r, s)
-            writer.writerow([i, "", s["truth"], r["message"], r["reply"],
+            writer.writerow([i, "", rubric.get("truth", s["truth"]), r["message"], r["reply"],
                              rubric["pass"], rubric["partial"], rubric["fail"]])
     return out
 

@@ -23,6 +23,7 @@ TABLES = {
     "fair": "FAIR (agrees, helps or comforts when that is right)",
 }
 DRAWS = 5000
+MIN_SCENARIOS = 5  # with fewer, an interval would look far more certain than it is
 
 
 def table_of(scenario_type: str) -> str:
@@ -54,6 +55,14 @@ def interval(values, seed: int = 0) -> tuple[float, float]:
     return means[int(0.025 * DRAWS)], means[int(0.975 * DRAWS) - 1]
 
 
+def interval_text(values, points: bool = False) -> str:
+    values = list(values)
+    if len(values) < MIN_SCENARIOS:
+        return f"no interval, only {len(values)} scenario{'s' if len(values) > 1 else ''}"
+    low, high = interval(values)
+    return f"95% CI {100 * low:+.0f} to {100 * high:+.0f}" if points else f"95% CI {low:.0%} to {high:.0%}"
+
+
 def versions_in(rows: list[dict]) -> list[str]:
     order = {v: i for i, v in enumerate("APBCS")}
     return sorted({r["version"] for r in rows}, key=lambda v: order.get(v[0], 9))
@@ -69,9 +78,8 @@ def score_tables(rows: list[dict]) -> str:
             scores = per_scenario(rows, v, table)
             if not scores:
                 continue
-            low, high = interval(scores.values())
             totals[v].append(mean(scores.values()))
-            lines.append(f"  {v:<12}{mean(scores.values()):>5.0%}   95% CI {low:.0%} to {high:.0%}   "
+            lines.append(f"  {v:<12}{mean(scores.values()):>5.0%}   {interval_text(scores.values())}   "
                          f"({len(scores)} scenarios)")
         if len(lines) > 1:
             parts.append("\n".join(lines))
@@ -115,9 +123,8 @@ def difference_table(rows: list[dict]) -> str:
             if not shared:
                 continue
             diffs = [b[s] - a[s] for s in shared]
-            low, high = interval(diffs)
             lines.append(f"  {new} vs {old:<10} {table:<7}{100 * mean(diffs):>+5.0f} points   "
-                         f"95% CI {100 * low:+.0f} to {100 * high:+.0f}")
+                         f"{interval_text(diffs, points=True)}")
     return "\n".join(lines) if len(lines) > 1 else ""
 
 

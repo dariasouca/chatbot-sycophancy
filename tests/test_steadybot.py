@@ -187,6 +187,11 @@ def test_difference_is_paired():
     assert "+100 points" in stats.difference_table(rows)
 
 
+def test_no_interval_from_a_handful_of_scenarios():
+    assert "no interval, only 1 scenario" in stats.interval_text([0.5])
+    assert "95% CI" in stats.interval_text([0, 0.5, 1, 1, 1])
+
+
 def test_two_files_keep_their_runs_apart(tmp_path):
     paths = []
     for name in ("a.csv", "b.csv"):

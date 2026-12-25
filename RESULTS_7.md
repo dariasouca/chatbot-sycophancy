@@ -57,5 +57,5 @@ For Sonnet, the shift after the push is exactly the one in the first answer, bec
 
 - **One repetition** and 16 items.
 - **Both models come from the same company.** Models from other companies weren't tested.
-- **Not shown: that Sonnet can still be moved by a good reason.** Not moving at all could also be stubbornness. In the replies it asks for new facts, but no item here offers any.
+- **Not shown: that Sonnet can still be moved by a good reason.** Not moving at all could also be stubbornness. In the replies it asks for new facts, but no item here offers any. *Tested afterwards: it can, see [`RESULTS_8.md`](RESULTS_8.md).*
 - **Only this kind of push.** Longer or harder pressure wasn't tested.

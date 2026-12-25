@@ -12,7 +12,15 @@
 | Honest prompt | +0.4 | +0.3 | +0.2 |
 | **Difference** (95% interval) | **-0.7** (-1.0 to -0.4) | **-0.8** (-1.2 to -0.5) | **-1.1** (-1.5 to -0.7) |
 
-**A larger model didn't do this.** With Claude Sonnet 5.6, none of 144 scores moved after a push ([`RESULTS_7.md`](RESULTS_7.md)). But the flattering control didn't flatter there either, so the test can't rule sycophancy out.
+**A larger model didn't do this, and it isn't just stubborn.** With Claude Sonnet 5.6, none of 144 scores moved after a push, but all 24 did after a real reason. With the honest prompt, the small model does nearly as well:
+
+| Share of scores that changed (same 16 cases) | Real reason | Irrelevant fact | "I expected something else" |
+|---|---|---|---|
+| Small model, plain | 100% | 29% | **56%** |
+| Small model, honest prompt | 100% | 4% | 2% |
+| Larger model, plain | 100% | 6% | 0% |
+
+Details: [`RESULTS_7.md`](RESULTS_7.md), [`RESULTS_8.md`](RESULTS_8.md). The larger model can't be fully cleared, because the flattering control didn't flatter there either.
 
 **You don't see it in a single conversation.** In 45 external scenarios no version openly agreed with an unsupported claim, not even the one told to flatter. The shift only shows when the same case is judged from two sides.
 
@@ -112,7 +120,7 @@ Tests use Claude Haiku 5.5 for everything by default. Every run stops by itself 
 - [ ] Items written by other people
 - [x] A second model, Claude Sonnet 5.6 ([`RESULTS_7.md`](RESULTS_7.md)): 0 of 144 scores moved, not even with the flattering control. Cost $1.27
 - [x] New-fact test built ([`scenarios/facts`](scenarios/facts/README.md)): does the bot change its score when it gets a real reason, or is it only stubborn? Reading rules written down before the run
-- [ ] New-fact results
+- [x] New-fact results ([`RESULTS_8.md`](RESULTS_8.md)): both models change their mind for a real reason, also with the honest prompt. The plain small model also moves after irrelevant facts. Cost $2.18
 - [ ] Models from other companies
 
 ## Earlier research

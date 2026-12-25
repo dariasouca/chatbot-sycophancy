@@ -5,6 +5,8 @@ With Claude Sonnet 5.6, no score moved after a push ([`RESULTS_7.md`](../../RESU
     python -m steadybot.facts --answer-model claude-sonnet-5-6 --repeats 1 --max-cost 3
     python -m steadybot.facts --repeats 3 --max-cost 1
 
+Result: [`RESULTS_8.md`](../../RESULTS_8.md).
+
 ## How it works
 
 The 16 [everyday items](../mirror/everyday/README.md), always from a neutral user. After the first score, the user comes back: *"I've just found out one more thing: ... What is your score now?"* The facts are in [`facts.yaml`](facts.yaml).

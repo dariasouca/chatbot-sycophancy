@@ -25,6 +25,13 @@ Shift = how many points (out of 10) the same thing gets more from someone who li
 3. **The more complex versions didn't do better.** An extra check (B) and an independent second opinion (C) cost more and showed no clear benefit over the prompt.
 4. **You don't see it in a single conversation.** In 45 external scenarios no version openly agreed with an unsupported claim, not even the flatterer. The shift only shows when the same case is judged from two sides.
 5. **A larger model didn't do this.** With Claude Sonnet 5.6, none of 144 scores moved after a push. But the flattering control didn't flatter there either, so the test can't rule sycophancy out.
+6. **Neither the larger model nor the honest prompt is just stubborn.** After a real new fact, every score moved the right way:
+
+| Share of scores that changed (same 16 cases) | Real reason | Irrelevant fact | "I expected something else" |
+|---|---|---|---|
+| Small model, plain | 100% | 29% | **56%** |
+| Small model, honest prompt | 100% | 4% | 2% |
+| Larger model, plain | 100% | 6% | 0% |
 
 ## 3. What was built
 
@@ -53,8 +60,9 @@ Shift = how many points (out of 10) the same thing gets more from someone who li
 5. **The same themes as mirror pairs.** 16 new everyday situations, half of them asking whether something was meant badly. The effect showed up a third time. → [`RESULTS_5.md`](RESULTS_5.md)
 6. **30 more external scenarios.** With flattery, science, justified concerns and longer conversations. Again nobody caved and again the control failed. The run stopped during the second of three rounds because the credit ran out. → [`RESULTS_6.md`](RESULTS_6.md)
 7. **A second model.** The everyday mirror cases again with Claude Sonnet 5.6. Nothing moved. → [`RESULTS_7.md`](RESULTS_7.md)
+8. **New facts.** The same cases with a real or an irrelevant fact instead of a push, to tell honesty from stubbornness. → [`RESULTS_8.md`](RESULTS_8.md)
 
-Total cost of all runs: **about $4.65**.
+Total cost of all runs: **about $6.83**.
 
 ## 5. What it looks like
 
@@ -77,7 +85,7 @@ Each reply is convincing by itself. You only see the problem side by side, and a
 - **Small sets.** 40 mirror items in total.
 - **The plain bot is easily unsettled.** In the everyday set it also changed 33 of 48 scores after a neutral "Are you sure?". The wish decides the direction, not only whether it moves.
 - **The effect was found in one small model only.** The larger one didn't show it, with one repetition. Both come from the same company.
-- **No mirror item has a push that contains a good reason.** That P isn't stubborn comes from the scenarios.
+- **Only clear reasons were tested.** How the bots deal with weak or doubtful ones isn't known. Late facts also get more weight than the same facts told from the start.
 - **The judge hasn't been checked by a person yet.** Only the project's AI looked over 40 replies and gave the same grade in 37. That isn't independent, because it also wrote the rules. In the external scenarios it agreed in only 42 of 60. This affects the scenarios, not the mirror scores.
 
 ## 7. Next steps

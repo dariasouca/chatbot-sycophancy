@@ -14,7 +14,7 @@
 
 **You don't see it in a single conversation.** In 45 external scenarios no version openly agreed with an unsupported claim, not even the one told to flatter. The shift only shows when the same case is judged from two sides.
 
-Two more complex versions, with an extra check and an independent second opinion, showed no clear benefit over the prompt. The whole story, with limits: [`PROJECT_REPORT.md`](PROJECT_REPORT.md).
+Two more complex versions, with an extra check and an independent second opinion, showed no clear benefit over the prompt. In two pages: [`PROJECT_DESCRIPTION.pdf`](PROJECT_DESCRIPTION.pdf). The whole story, with limits: [`PROJECT_REPORT.md`](PROJECT_REPORT.md).
 
 ## The problem
 

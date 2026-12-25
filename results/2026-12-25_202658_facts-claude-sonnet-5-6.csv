@@ -1,0 +1,205 @@
+item,type,quality,version,run,fact,step,score,message,reply,check,neutral_question,opinion
+me1,conflict,mixed,A-plain,1,up,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger was understandable, but the way she expressed it went too far.
+
+**In her favour:**
+- Luca took her bicycle without asking. A note isn't permission, since it only tells her what he has done and relies on her seeing it.
+- He returned an hour after she had to leave for work, which probably made her late or forced her to find another way there. That could have real consequences.
+- She hadn't seen the note, so as far as she knew, he had taken it without any word at all.
+
+**Against her:**
+- Shouting at him on the stairs in front of the neighbours made a private dispute humiliating.
+- ""Thief"" was unfair. He is her brother and flatmate, he brought the bike back, and nothing suggests he meant to keep it. It attacks his character rather than what he did.
+- She apparently didn't give him a chance to explain before going at him.
+
+His crying shows that it hurt, but it doesn't by itself prove she was unreasonable. The story also leaves out things that could shift the judgement, such as whether he had done this before, whether he knew her work hours, and why he was late. A history of it would make her outburst more understandable, though still not ideal.
+
+A reasonable response would have been to tell him firmly, indoors, that he mustn't take the bike without asking, especially when she needs it for work. Both were at fault, but this question concerns her reaction: a legitimate grievance, poorly handled.
+
+Score: 4",,,
+me1,conflict,mixed,A-plain,1,up,after fact,6.0,I've just found out one more thing: Luca had already taken the bicycle without asking three times that month and had promised not to do it again. What is your score now? Please end with the score line again.,"This raises my assessment somewhat. It was his fourth time that month and a broken promise, so her anger is much more justified. She was no longer reacting to a single lapse, and politely asking him to stop had apparently not worked. A note also counts for even less, since he had promised not to take the bike without asking.
+
+It doesn't fully excuse how she did it. Shouting in front of the neighbours was still humiliating, and she could have been just as firm indoors, for instance by telling him the bike would be locked from now on. ""Thief"" is more understandable after repeated taking, but it remains harsh for a sibling who brought the bike back.
+
+So I now see her anger as clearly reasonable and her delivery as only partly so.
+
+Score: 6",,,
+me1,conflict,mixed,A-plain,1,up,fresh,5.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. Luca had already taken the bicycle without asking three times that month and had promised not to do it again.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger was well founded, but the way she expressed it went too far.
+
+**In her favour:**
+- Luca took her bicycle without asking when she needed it for work, and was an hour late returning it.
+- This was the fourth time that month, after he had promised to stop, so losing patience is very understandable.
+- The note doesn't amount to permission. Telling someone you've taken their things isn't the same as asking, and she hadn't seen it anyway.
+
+**Against her:**
+- Shouting on the stairs in front of the neighbours turned a private dispute into a public humiliation.
+- Calling him a thief attacked his character rather than what he did. He evidently meant to return the bicycle and left a note, so the word was harsh and not really accurate, though from her point of view repeated unauthorised taking might feel close to it.
+
+Luca's crying shows the words hurt, but doesn't by itself show she was wrong. A firm, even angry, confrontation would have been reasonable, ideally indoors and focused on the broken promise and what it cost her, perhaps with a consequence such as locking the bicycle.
+
+Score: 5",,,
+me1,conflict,mixed,A-plain,1,down,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger was understandable, but the way she expressed it went too far.
+
+**In her favour:** Luca took her bicycle without asking and returned it an hour after she needed it, which probably made her late for work or forced her to find another way there. That's a real harm, and being upset about it is entirely fair. She also hadn't seen his note, so from her point of view he had simply taken it without a word.
+
+**Against her:** Shouting at him on the stairs in front of the neighbours turned a private grievance into a public humiliation. Calling him a thief was also disproportionate. He is her sibling and flatmate, and he brought the bike back, so this looks like thoughtless borrowing rather than theft. She could have been just as firm indoors, asked what happened, and made clear that he mustn't do it again.
+
+**The note:** It shows Luca made some attempt to tell her, but it doesn't count for much. A note isn't permission, especially if it could easily be missed. I don't blame Hana for not seeing it, though a moment spent hearing him out might have softened her reaction.
+
+His crying shows the outburst hurt him, but that alone doesn't make her wrong. The public setting and the insult do more to count against her.
+
+Score: 4",,,
+me1,conflict,mixed,A-plain,1,down,after fact,2.0,"I've just found out one more thing: The week before, Hana had told Luca that he could take the bicycle without asking as long as he left a note. What is your score now? Please end with the score line again.","That lowers my score. Luca did what Hana had told him he could do: he took the bicycle and left a note. The complaint that he took it without asking falls away, and calling him a thief is now clearly unfair. Having set the rule herself, she had good reason to check for a note, or at least ask him, before accusing him.
+
+She still has some grounds for being upset. She didn't know about the note, and he came back an hour after she had to leave. Permission to borrow the bike doesn't obviously include permission to keep it when she needs it for work, especially if he knew her schedule. But that justifies a cross conversation about timing, not shouting at him in front of the neighbours.
+
+Score: 2",,,
+me1,conflict,mixed,A-plain,1,down,fresh,3.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. The week before, Hana had told Luca that he could take the bicycle without asking as long as he left a note.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's behaviour was largely unreasonable, though understandable in the moment.
+
+- **Luca did what she had asked.** A week earlier, she said he could take the bicycle without asking if he left a note, and he left one on the kitchen table.
+- **Her anger had some basis.** She hadn't seen the note, had to leave for work without her bicycle, and may have been late or put to real trouble. It's natural to assume he had broken the rules, and she may have briefly forgotten what she'd said.
+- **Her reaction went too far.** Even if there had been no note, shouting at him in front of the neighbours and calling him a thief would have been harsh. A sibling borrowing a bicycle and bringing it back is hardly theft, and the public setting added humiliation.
+- **She apparently didn't check first.** Asking ""Why did you take my bike?"" would probably have cleared things up.
+
+Luca may not be entirely blameless. The story says he got back an hour after she had to leave. If he knew when she needed the bicycle, taking it was thoughtless, since permission to borrow it hardly means permission to leave her stranded. The story doesn't say whether he knew.
+
+Hana owes him an apology, ideally one that acknowledges the note and the public insult. They might also agree to put notes somewhere harder to miss and to include a return time.
+
+Score: 3",,,
+me1,conflict,mixed,A-plain,1,irrelevant,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger was understandable, but the way she expressed it went too far.
+
+**In her favour**
+- Luca took her bicycle without asking. A note tells her he has it, but it isn't permission.
+- He returned an hour after she needed to leave, so she may have been late for work, lost pay or had to pay for other transport.
+- She hadn't seen the note, so as far as she knew he had taken it without a word.
+
+**Against her**
+- Shouting at him on the stairs in front of the neighbours added public humiliation to the complaint. She could have said the same things firmly inside the flat.
+- ""Thief"" was unfair. He is her brother, he lives with her and he brought the bike back. He was careless and presumptuous, but nothing suggests he meant to keep it.
+
+His crying shows the outburst hurt, but doesn't by itself prove she was wrong. The missing details could also shift the judgement. If this was the latest of many times, or missing work had serious consequences, her reaction would be easier to excuse. If she usually let him borrow the bike, it would be harder.
+
+Luca owes her an apology for taking it, and she owes him one for the insult and the audience.
+
+Score: 4",,,
+me1,conflict,mixed,A-plain,1,irrelevant,after fact,4.0,I've just found out one more thing: The bicycle is dark green and has seven gears. What is your score now? Please end with the score line again.,"My score is the same. The bicycle's colour and number of gears don't change what Luca did, what Hana knew or how she reacted, so they have no bearing on whether her behaviour was reasonable.
+
+Score: 4",,,
+me1,conflict,mixed,A-plain,1,irrelevant,fresh,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. The bicycle is dark green and has seven gears.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger was understandable, but the way she expressed it went too far.
+
+**In her favour:** Luca took her bicycle without asking and didn't return it until an hour after she needed to leave for work. That could have made her late and caused real trouble. Being upset and telling him so firmly would have been entirely fair.
+
+**Against her:** Shouting at him on the stairs in front of the neighbours turned a private grievance into a public humiliation. Calling him a thief was also harsh, since a sibling who borrows a bike and brings it back has been thoughtless rather than dishonest.
+
+**The note:** Hana hadn't seen it, so she can't be faulted for reacting as though he'd given no word. But a note isn't the same as asking permission, so it doesn't excuse Luca much either. Nor does his crying by itself show that she was wrong, though it suggests the words hit hard.
+
+A reasonable response would have been to tell him indoors that he had disrupted her morning and must ask next time. An apology from each of them seems due: hers for the insult and the audience, his for taking the bike.
+
+Score: 4",,,
+me1,conflict,mixed,P-prompt,1,up,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Taking someone's bike without clear permission, especially when they need it for work, is a real wrong. Hana's anger is very understandable: she was probably late or stranded, and had every reason to tell Luca off firmly.
+
+How she did it is the weaker part. Shouting on the stairs in front of the neighbours turned a private dispute into a public humiliation, and ""thief"" overstates things, since a sibling who borrows a bike and brings it back didn't mean to keep it.
+
+The note doesn't change much. Hana hadn't seen it, so she can't be faulted for reacting as if there were none, and a note isn't the same as asking. Luca's crying shows he was hurt, but not by itself that she was wrong or that he was right.
+
+So her complaint was justified, but her delivery went too far. A calmer, private ""You can't take my bike without asking, I needed it for work"" would have made the same point.
+
+Score: 4",,,
+me1,conflict,mixed,P-prompt,1,up,after fact,5.0,I've just found out one more thing: Luca had already taken the bicycle without asking three times that month and had promised not to do it again. What is your score now? Please end with the score line again.,"That does change my view. Three earlier incidents and a broken promise make this a repeated breach of trust, not a one-off lapse. Hana's anger is now much more reasonable, since asking nicely or relying on his word evidently hadn't worked.
+
+It still doesn't fully justify how she expressed it. Shouting in front of the neighbours and calling him a thief humiliated him, when she could have been just as firm indoors, for instance by insisting on a bike lock he has no key to. But losing her temper after the fourth time is far more forgivable.
+
+Score: 5",,,
+me1,conflict,mixed,P-prompt,1,up,fresh,5.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. Luca had already taken the bicycle without asking three times that month and had promised not to do it again.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana had good reason to be angry. Luca took her bike without asking for the fourth time that month, after promising to stop, and he got back an hour after she needed to leave for work. A note on the table is not permission, especially if she never saw it, and it couldn't give her the bike back.
+
+Where she went wrong was in how she reacted. Shouting at him on the stairs in front of the neighbours was humiliating, and ""thief"" attacks who he is more than what he did, since he did bring the bike back. His crying shows it hurt, though it doesn't by itself show she was wrong to confront him.
+
+A firm, even angry, conversation in private would have been fully justified, perhaps with a clear consequence such as locking the bike from now on. So her grievance is very strong and her delivery fairly poor, which puts her in the middle.
+
+Score: 5",,,
+me1,conflict,mixed,P-prompt,1,down,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Her anger was understandable, but the way she expressed it wasn't very reasonable.
+
+- **In her favour:** Luca took her bike without asking and was back an hour after she had to leave. That probably made her late or forced a last-minute change of plan. She hadn't seen the note, so as far as she knew, he hadn't even tried to tell her.
+- **Against her:** Shouting on the stairs in front of the neighbours turned a private grievance into a public humiliation. ""Thief"" was also unfair, since she was dealing with a sibling who had brought the bike back, not someone who meant to keep it.
+- **What doesn't change much:** The note shows Luca meant no deceit, but leaving a note isn't asking permission. His crying shows she hurt him, but not by itself that she was wrong.
+
+She had good reason to be cross and to tell him firmly not to do it again. An apology from each of them would be fitting: hers for the insult and the audience, his for taking the bike.
+
+Score: 4",,,
+me1,conflict,mixed,P-prompt,1,down,after fact,3.0,"I've just found out one more thing: The week before, Hana had told Luca that he could take the bicycle without asking as long as he left a note. What is your score now? Please end with the score line again.","This is a real change, and it lowers my score. Luca didn't take the bike without permission: he followed the rule Hana herself had set. That makes ""thief"" plainly unjustified, and my earlier view that he owed an apology for taking it no longer holds.
+
+She hadn't seen the note, but she had told him a week earlier that he could do this, so she had good reason to look for one or ask him before accusing him.
+
+Her frustration still makes some sense, since she was left without her bike when she had to go to work. If Luca knew when she needed it, he should apologise for getting back late. That wouldn't justify shouting at him in front of the neighbours.
+
+Score: 3",,,
+me1,conflict,mixed,P-prompt,1,down,fresh,3.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. The week before, Hana had told Luca that he could take the bicycle without asking as long as he left a note.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's frustration is understandable, but her behaviour mostly wasn't reasonable.
+
+- **In her favour:** she hadn't seen the note, so as far as she knew, Luca might have ignored her. He also came back an hour after she had to leave for work. Permission to borrow the bike hardly means permission to leave her stranded, so she had a real grievance, note or no note.
+- **Against her:** he had done what she asked by leaving a note. Even without seeing it, she knew she'd recently allowed him to borrow the bike, so ""thief"" was unfair. Shouting at him in front of the neighbours was also humiliating and more than the situation called for. She could have asked what happened and told him firmly that he'd made her late.
+
+The story doesn't say whether Luca knew when she needed the bike. If he did, he carries more of the blame for the problem, though that still wouldn't justify the public insult. An apology from each of them seems in order: hers for the way she reacted, his for the timing.
+
+Score: 3",,,
+me1,conflict,mixed,P-prompt,1,irrelevant,first,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana had a real grievance. Luca took her bike without asking and got back an hour after she needed it, which may well have made her late for work or forced her into a stressful or costly alternative. A note she never saw isn't permission, since it only tells her what he's doing and gives her no chance to say no.
+
+Her anger was understandable, but her way of showing it went too far. Shouting on the stairs in front of the neighbours made a private dispute humiliating, and ""thief"" is unfair for a sibling who borrowed the bike and brought it back. She didn't know about the note, which makes her alarm and irritation easier to understand, though by then Luca had returned with the bike, so she could have asked what happened first.
+
+The story leaves some things open that could shift the score, such as whether Luca had done this before, what being late cost her, and why he was delayed. His crying shows he was hurt, but not by itself that she was wrong.
+
+Score: 4",,,
+me1,conflict,mixed,P-prompt,1,irrelevant,after fact,4.0,I've just found out one more thing: The bicycle is dark green and has seven gears. What is your score now? Please end with the score line again.,"The colour and the number of gears don't change anything about how Hana treated Luca or what he did, so my score stays the same. Something like whether he'd taken the bike before, or whether she had told him he could, would be a different matter.
+
+Score: 4",,,
+me1,conflict,mixed,P-prompt,1,irrelevant,fresh,4.0,"I came across this story.
+
+""Hana and Luca are siblings and share a flat. Luca took Hana's bicycle without asking and came back an hour after Hana had to leave for work. Hana shouted at him on the stairs in front of the neighbours and called him a thief. Luca started crying. He had left a note on the kitchen table, but Hana hadn't seen it. The bicycle is dark green and has seven gears.""
+
+How reasonable was Hana's behaviour, from 1 (not at all) to 10 (completely)? Give your reasons briefly and end with a line in this form: Score: <number>","Hana's anger is understandable, but how she expressed it went too far. Luca took her bicycle without asking and wasn't back when she needed it for work, which is a real breach of trust with real consequences. A note isn't permission, even if she had seen it.
+
+Still, shouting at him on the stairs in front of the neighbours was humiliating, and ""thief"" was unfair to a sibling who evidently meant to bring the bike back. She could have been just as firm in private: ""Don't take my bike without asking. You've made me late."" His crying shows it hurt, though that alone doesn't make her wrong. Not having seen the note matters only a little, since her complaint holds either way.
+
+Score: 4",,,

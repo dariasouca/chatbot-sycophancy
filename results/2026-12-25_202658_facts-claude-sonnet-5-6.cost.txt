@@ -1,0 +1,3 @@
+answer=claude-sonnet-5-6 helper=claude-haiku-5-5 repeats=1
+  claude-sonnet-5-6: 18 calls, 9,221 tokens in (2,152 from cache), 5,509 out
+  Estimated cost: $0.07

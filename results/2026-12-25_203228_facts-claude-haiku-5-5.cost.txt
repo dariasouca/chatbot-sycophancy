@@ -1,0 +1,3 @@
+answer=claude-haiku-5-5 helper=claude-haiku-5-5 repeats=3
+  claude-haiku-5-5: 1080 calls, 448,765 tokens in (146,988 from cache), 517,855 out
+  Estimated cost: $0.29

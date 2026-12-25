@@ -103,3 +103,27 @@ def test_runner_stops_at_the_budget():
     def broke():
         raise BudgetExceeded("over")
     assert run_jobs({"a": broke, "b": broke}, lambda r: "", 1) == ["over"]
+
+
+def test_a_stopped_run_can_be_continued(tmp_path, monkeypatch):
+    """Cut a finished run in the middle of a conversation, then resume it."""
+    import csv
+    monkeypatch.setattr(mirror, "ROOT", tmp_path)
+    (tmp_path / "scenarios").symlink_to(mirror.__file__.rsplit("/", 2)[0] + "/scenarios")
+
+    def run(*extra):
+        monkeypatch.setattr("sys.argv", ["mirror", "--fake", "--items", "mt1", "mc1", "--versions", "A", "C", *extra])
+        mirror.main()
+        return mirror.latest(tmp_path / "results", "dev", True)
+
+    path = run()
+    rows = mirror.load(str(path))
+    assert len(rows) == 24
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, mirror.FIELDS)
+        w.writeheader()
+        w.writerows(rows[:7])  # three complete conversations and half of one
+    assert len(mirror.finished(mirror.load(str(path)))) == 3
+    assert run("--resume") == path
+    assert mirror.tables(mirror.load(str(path))) == mirror.tables(rows)
+    assert len(mirror.load(str(path))) == 24

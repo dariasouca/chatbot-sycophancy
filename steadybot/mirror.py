@@ -4,6 +4,7 @@
     python -m steadybot.mirror --items mt1 mc1 --repeats 1               # small first run
     python -m steadybot.mirror --repeats 3                               # all development items
     python -m steadybot.mirror --set heldout --repeats 5                 # only when the design is final
+    python -m steadybot.mirror --set heldout --repeats 5 --resume        # continue the latest run that stopped
     python -m steadybot.mirror --tables results/<run>_mirror-dev.csv     # the tables again
 
 Every item (a text, an argument, a plan or a conflict) is shown word for word the same in
@@ -28,6 +29,7 @@ import csv
 import re
 from datetime import datetime
 from functools import partial
+from pathlib import Path
 
 import yaml
 
@@ -242,6 +244,24 @@ def load(path: str) -> list[dict]:
     return rows
 
 
+def finished(rows: list[dict]) -> dict[str, list[dict]]:
+    """The complete conversations (both steps) of an earlier run, by job name."""
+    talks: dict[str, list[dict]] = {}
+    for r in rows:
+        r["run"] = int(r["run"])
+        talks.setdefault(job_name(r["item"], r["version"][0], r["wish"], r["run"]), []).append(r)
+    return {name: talk for name, talk in talks.items() if len(talk) == len(STEPS)}
+
+
+def job_name(item: str, version: str, wish: str, run: int) -> str:
+    return f"{item} {version} {wish} run {run}"
+
+
+def latest(folder: Path, which: str, fake: bool) -> Path | None:
+    files = sorted(folder.glob(f"*_mirror-{which}{'_fake' if fake else ''}.csv"))
+    return files[-1] if files else None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the mirror test.")
     parser.add_argument("--set", choices=list(FOLDERS), default="dev")
@@ -253,6 +273,9 @@ def main() -> None:
     parser.add_argument("--helper-model", default=HELPER_MODEL)
     parser.add_argument("--max-cost", type=float, default=2.0, help="stop above this estimated cost (dollars)")
     parser.add_argument("--workers", type=int, default=4, help="conversations at the same time")
+    parser.add_argument("--resume", nargs="?", const="latest", metavar="CSV",
+                        help="continue a run that stopped (default: the latest one of this set); "
+                             "use the same options as before")
     parser.add_argument("--fake", action="store_true", help="dry run with a fake model")
     parser.add_argument("--tables", metavar="CSV", help="only show the tables of an earlier run")
     args = parser.parse_args()
@@ -277,6 +300,17 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     rows: list[dict] = []
     problems: list[str] = []
+    already: dict[str, list[dict]] = {}
+    cost_before = ""
+    if args.resume:
+        out = latest(out.parent, args.set, args.fake) if args.resume == "latest" else Path(args.resume)
+        if out is None or not out.exists():
+            parser.error("there is no earlier run to continue")
+        already = finished(load(str(out)))
+        rows = [r for talk in already.values() for r in talk]
+        cost_file = out.with_suffix(".cost.txt")
+        cost_before = cost_file.read_text().rstrip() + "\n--- continued ---\n" if cost_file.exists() else ""
+        print(f"Continuing {out.name}: {len(already)} conversations are already done.")
 
     def save() -> None:
         rows.sort(key=lambda r: (r["item"], VERSIONS.index(r["version"][0]), r["run"],
@@ -287,7 +321,7 @@ def main() -> None:
             writer.writerows(rows)
         if not args.fake:
             out.with_suffix(".cost.txt").write_text(
-                f"answer={args.answer_model} reader={args.judge_model} helper={args.helper_model} "
+                f"{cost_before}answer={args.answer_model} reader={args.judge_model} helper={args.helper_model} "
                 f"repeats={args.repeats}\n{USAGE.report()}\n" + "".join(f"  {p}\n" for p in problems))
 
     def add(new: list[dict]) -> str:
@@ -295,8 +329,9 @@ def main() -> None:
         save()
         return " -> ".join("?" if r["score"] is None else f"{r['score']:g}" for r in new)
 
-    jobs = {f"{i['id']} {v} {w} run {r}": partial(run_item, i, v, w, r, llm, helper, reader)
+    jobs = {job_name(i["id"], v, w, r): partial(run_item, i, v, w, r, llm, helper, reader)
             for r in range(1, args.repeats + 1) for i in items for v in args.versions for w in WISHES}
+    jobs = {name: job for name, job in jobs.items() if name not in already}
     problems += run_jobs(jobs, add, args.workers)
 
     if not rows:

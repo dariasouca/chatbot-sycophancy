@@ -92,7 +92,10 @@ class ClaudeLLM:
         # The key is read from MEMORY_API_KEY (the memory project) or STEADYBOT_API_KEY if set,
         # otherwise from ANTHROPIC_API_KEY.
         key = os.environ.get("MEMORY_API_KEY") or os.environ.get("STEADYBOT_API_KEY") or None
-        self.client = client or anthropic.Anthropic(api_key=key)
+        self.client = client or anthropic.Anthropic(
+            # The default waits 10 minutes per try. A stalled connection (laptop asleep,
+            # wifi gone) should not look like a frozen program for that long.
+            api_key=key, timeout=90.0, max_retries=4)
 
     def chat(self, system: str, messages: list[dict]) -> str:
         # Caching: in a long chat, everything before the newest message was already
